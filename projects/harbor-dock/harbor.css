@@ -1,0 +1,35 @@
+.harbor-page { --accent: #bfe1ff; }
+.harbor-page main { padding-block: clamp(3rem, 7vw, 7rem) 3rem; }
+.harbor-hero { display: grid; grid-template-columns: minmax(0, .80fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 3.5vw, 3rem); align-items: center; }
+.harbor-heading h1 { margin-bottom: 1.25rem; font-size: clamp(3.35rem, 6vw, 7rem); letter-spacing: -.086em; }
+.harbor-heading p { max-width: 35ch; margin: 0 0 1.55rem; font-size: clamp(1.025rem, 2vw, 1.22rem); color: var(--muted); line-height: 1.6; }
+.app-icon { display: block; width: clamp(3rem, 7vw, 4.8rem); height: auto; margin-bottom: 1.2rem; }
+.download-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; }
+.download-link { padding: .78rem .95rem; border-radius: .42rem; background: var(--accent); color: #0d2036; font-weight: 650; font-size: .96rem; }
+.download-link:hover { background: #e0f0ff; }
+.secondary-link, .inline-link { color: var(--accent); text-underline-offset: .23em; }
+.secondary-link:hover, .inline-link { text-decoration: underline; }
+.dock-stage { margin: 0; min-width: 0; border: 1px solid #293448; border-radius: .95rem; overflow: hidden; padding: clamp(1rem, 2.5vw, 2.35rem); min-height: clamp(17rem, 28vw, 24rem); display: flex; flex-direction: column; justify-content: flex-end; gap: .8rem; background: radial-gradient(ellipse at 42% 20%, #2a5480, #192945 44%, #0b111c 79%); }
+.dock-stage img { width: 100%; height: auto; display: block; border-radius: .6rem; }
+.dock-stage figcaption { color: #b3bdcc; text-align: center; font-size: .87rem; }
+.harbor-section, .settings-section, .setup-section { margin-top: clamp(3rem, 7vw, 6.5rem); border-top: 1px solid var(--rule); padding-top: clamp(1.8rem, 3.6vw, 3rem); }
+.harbor-page h2 { font-size: clamp(1.85rem, 4vw, 3.6rem); letter-spacing: -.06em; margin: 0 0 1.15rem; line-height: 1.02; }
+.feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.2rem, 3vw, 2.6rem); }
+.feature h3 { margin: .25rem 0 .6rem; font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.2; letter-spacing: -.02em; }
+.feature p, .settings-section p, .setup-section p { margin: 0; line-height: 1.6; color: var(--muted); }
+.settings-section, .setup-section { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4.75rem); }
+.settings-section { align-items: center; }
+.settings-section img { display: block; width: 100%; height: auto; border-radius: .8rem; border: 1px solid var(--rule); }
+.settings-section p { margin-bottom: 1.05rem; }
+.setup-section ol { margin: 0 0 .85rem; padding-left: 1.2rem; line-height: 1.7; }
+.setup-section li + li { margin-top: .25rem; }
+
+@media (max-width: 57rem) {
+  .harbor-hero { grid-template-columns: 1fr; }
+  .dock-stage { min-height: 15rem; }
+}
+@media (max-width: 42rem) {
+  .feature-grid, .settings-section, .setup-section { grid-template-columns: 1fr; }
+  .settings-section img { grid-row: 2; }
+  .dock-stage { min-height: 12rem; }
+}

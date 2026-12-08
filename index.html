@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Browse the projects shared by Sagitit, including the Afterimage wallpaper gallery.">
+  <meta name="description" content="Projects by Sagitit. Explore Harbor Dock for Windows 11 and the Afterimage 4K wallpaper collection.">
   <meta name="theme-color" content="#08080a">
   <title>Sagitit — Projects</title>
   <link rel="stylesheet" href="styles.css">
@@ -11,23 +11,46 @@
 <body>
   <header class="masthead wrap">
     <a class="wordmark" href="./">Sagitit</a>
-    <a class="profile-link" href="https://github.com/Sagitit">GitHub profile</a>
+    <nav class="site-nav" aria-label="Projects">
+      <a href="./" aria-current="page">Projects</a>
+      <a href="projects/harbor-dock/">Harbor Dock</a>
+      <a href="/afterimage-wallpapers/">Afterimage</a>
+    </nav>
   </header>
 
   <main class="wrap">
     <h1>Projects.</h1>
     <ul class="project-list" aria-label="Published projects">
       <li>
-        <a class="project" href="/afterimage-wallpapers/">
-          <img class="project-art" src="afterimage.jpg" alt="A soft wave of magenta, pearl, and turquoise on black" width="1440" height="810" fetchpriority="high">
+        <a class="project" href="projects/harbor-dock/">
+          <div class="project-art harbor-art" aria-hidden="true">
+            <img class="harbor-cover-icon" src="projects/harbor-dock/icon.png" alt="" width="256" height="256">
+            <img class="harbor-cover-dock" src="projects/harbor-dock/dock-detail.png" alt="" width="876" height="100">
+          </div>
           <div class="project-copy">
+            <p class="project-kind">Windows 11 app</p>
+            <h2>Harbor Dock</h2>
+            <p>A glass dock with live window previews, Quick Settings, and controls for multiple displays.</p>
+            <span class="project-action">Explore Harbor Dock</span>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="project" href="/afterimage-wallpapers/">
+          <img class="project-art" src="afterimage.jpg" alt="A soft wave of magenta, pearl, and turquoise on black" width="1440" height="810">
+          <div class="project-copy">
+            <p class="project-kind">4K wallpaper gallery</p>
             <h2>Afterimage</h2>
-            <p>A collection of 4K OLED gradients and soft-focus botanical wallpapers.</p>
+            <p>Pure-black OLED gradients and soft-focus botanical macros, available as full-size PNGs.</p>
             <span class="project-action">Open gallery</span>
           </div>
         </a>
       </li>
     </ul>
   </main>
+  <footer class="site-footer wrap">
+    <span>Sagitit</span>
+    <a href="https://github.com/Sagitit">GitHub profile</a>
+  </footer>
 </body>
 </html>

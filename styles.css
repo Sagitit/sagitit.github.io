@@ -13,26 +13,36 @@ body { margin: 0; min-width: 17rem; }
 a { color: inherit; text-decoration: none; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 .wrap { width: min(calc(100% - 5rem), 74rem); margin-inline: auto; }
-.masthead { min-height: 4.65rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid var(--rule); }
+.masthead, .site-footer { min-height: 4.65rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.masthead { border-bottom: 1px solid var(--rule); }
 .wordmark { font-size: 1.35rem; font-weight: 680; letter-spacing: -.05em; }
-.profile-link { color: var(--muted); font-size: .94rem; }
-.profile-link:hover { color: #fff; }
-main { padding-block: clamp(3rem, 8vw, 7.5rem); }
-h1 { margin: 0 0 clamp(1.65rem, 4vw, 3.65rem) -.055em; font-size: clamp(4rem, 11vw, 9rem); line-height: .9; letter-spacing: -.09em; font-weight: 690; }
-.project-list { padding: 0; margin: 0; list-style: none; display: grid; gap: 1.1rem; }
-.project { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); min-width: 0; align-items: center; border: 1px solid var(--rule); border-radius: .92rem; overflow: hidden; background: #110e15; transition: border-color .18s ease; }
+.site-nav { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem clamp(.85rem, 2.6vw, 2rem); }
+.site-nav a, .site-footer { color: var(--muted); font-size: .94rem; }
+.site-nav a:hover, .site-nav a[aria-current="page"], .site-footer a:hover { color: #fff; }
+.site-footer { border-top: 1px solid var(--rule); }
+main { padding-block: clamp(3rem, 6.5vw, 6.5rem); }
+h1 { margin: 0 0 clamp(1.65rem, 3.5vw, 3.15rem) -.055em; font-size: clamp(4rem, 9vw, 8.2rem); line-height: .9; letter-spacing: -.09em; font-weight: 690; }
+.project-list { padding: 0; margin: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+.project-list li { display: grid; }
+.project { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--rule); border-radius: .92rem; overflow: hidden; background: #110e15; transition: border-color .18s ease; }
 .project:hover { border-color: #6a527c; }
-.project-art { width: 100%; height: 100%; min-height: 100%; object-fit: cover; aspect-ratio: 16 / 9; display: block; background: #000; }
-.project-copy { padding: clamp(1.4rem, 4vw, 3rem); }
-.project h2 { margin: 0; font-size: clamp(1.9rem, 4.75vw, 4.15rem); line-height: 1; letter-spacing: -.065em; font-weight: 670; }
-.project p { margin: .9rem 0 1.45rem; max-width: 30ch; color: var(--muted); font-size: 1.035rem; line-height: 1.6; }
+.project-art { width: 100%; height: auto; object-fit: cover; aspect-ratio: 16 / 9; display: block; background: #000; }
+.harbor-art { position: relative; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 40%, #264670, #101829 52%, #05070b 81%); }
+.harbor-cover-icon { width: 17%; height: auto; margin-bottom: 8%; filter: drop-shadow(0 .45rem 1.5rem #080811aa); }
+.harbor-cover-dock { width: 75%; height: auto; position: absolute; inset: auto auto 9%; border-radius: .4rem; }
+.project-copy { display: flex; flex-direction: column; flex: 1; align-items: start; padding: clamp(1.3rem, 3vw, 2.35rem); }
+.project h2 { margin: 0; font-size: clamp(1.9rem, 4.25vw, 3.45rem); line-height: 1; letter-spacing: -.065em; font-weight: 670; }
+.project p { margin: .7rem 0 1.25rem; max-width: 38ch; color: var(--muted); font-size: 1.035rem; line-height: 1.55; }
+.project p.project-kind { margin: 0 0 .75rem; font-size: .875rem; color: #c0afda; }
 .project-action { display: inline-block; padding: .66rem .88rem; background: var(--accent); color: #1e1429; border-radius: .4rem; font-size: .92rem; font-weight: 650; }
+.project-action { margin-top: auto; }
 .project:hover .project-action { background: #f7edff; }
 
 @media (max-width: 42rem) {
   .wrap { width: calc(100% - 2rem); }
-  .masthead { min-height: 3.8rem; }
-  .project { grid-template-columns: 1fr; }
+  .masthead { min-height: 3.8rem; flex-wrap: wrap; padding-block: .75rem; }
+  .site-nav a { font-size: .88rem; }
+  .project-list { grid-template-columns: 1fr; }
   .project-copy { padding: 1.4rem 1.2rem 1.55rem; }
 }
 
