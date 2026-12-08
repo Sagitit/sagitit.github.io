@@ -10,7 +10,7 @@ for (const demo of document.querySelectorAll('[data-demo]')) {
   const poster = media.getAttribute('src');
   let pendingAnimation = null;
   let playing = false;
-  let observer;
+  let autoplayAllowed = true;
 
   function setPlaying(value) {
     playing = value;
@@ -42,6 +42,7 @@ for (const demo of document.querySelectorAll('[data-demo]')) {
     };
     animation.onerror = () => {
       if (pendingAnimation !== animation) return;
+      autoplayAllowed = false;
       stop();
       feedback.textContent = 'The demo could not load.';
       original.hidden = false;
@@ -49,28 +50,25 @@ for (const demo of document.querySelectorAll('[data-demo]')) {
     animation.src = media.dataset.animation;
   }
 
-  function cancelAutoplay() {
-    observer?.disconnect();
-    observer = undefined;
-  }
-
   setPlaying(false);
   button.hidden = false;
   original.hidden = true;
   button.addEventListener('click', () => {
-    cancelAutoplay();
+    autoplayAllowed = !playing;
     if (playing) stop();
     else play();
   });
 
-  if (typeof IntersectionObserver === 'function' && !reducedMotion.matches) {
-    // Start once a meaningful part of the demo is visible. Manual controls take over from there.
+  if (typeof IntersectionObserver === 'function') {
     const visibleFraction = .25;
-    observer = new IntersectionObserver(entries => {
-      if (!observer || !entries.some(entry => entry.intersectionRatio >= visibleFraction)) return;
-      cancelAutoplay();
-      if (!reducedMotion.matches) play();
-    }, {threshold: visibleFraction});
+    const observer = new IntersectionObserver(entries => {
+      const {intersectionRatio} = entries[entries.length - 1];
+      if (intersectionRatio === 0) {
+        if (playing) stop();
+      } else if (intersectionRatio >= visibleFraction && autoplayAllowed && !reducedMotion.matches) {
+        play();
+      }
+    }, {threshold: [0, visibleFraction]});
     observer.observe(media);
   }
 }
