@@ -66,20 +66,45 @@
 .demo-caption a { color: var(--accent); display: inline-block; margin-top: .44rem; text-decoration: underline; text-underline-offset: .22em; }
 .demo-caption .demo-status:not(:empty) { margin-top: .4rem; color: #f0c9b6; }
 
-.harbor-section, .settings-section, .setup-section { margin-top: clamp(3rem, 6.8vw, 6.5rem); border-top: 1px solid var(--rule); padding-top: clamp(1.8rem, 3.4vw, 3rem); }
-.harbor-section h2, .settings-section h2, .setup-section h2 {
+.harbor-section, .setup-section { margin-top: clamp(3rem, 6.8vw, 6.5rem); border-top: 1px solid var(--rule); padding-top: clamp(1.8rem, 3.4vw, 3rem); }
+.harbor-section h2, .setup-section h2 {
   font: 620 clamp(2rem, 4vw, 3.6rem)/.98 var(--display);
   letter-spacing: -.07em;
   margin: 0 0 1.25rem;
 }
-.feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.1rem, 2.7vw, 2.4rem); }
-.feature { border-top: 1px solid #35415a; padding: .85rem 0 0; }
-.feature h3 { margin: 0 0 .55rem; font: 600 clamp(1.1rem, 2vw, 1.4rem)/1.2 var(--display); letter-spacing: -.02em; }
-.feature p, .settings-section p, .setup-section p { margin: 0; line-height: 1.6; color: var(--muted); }
-.settings-section, .setup-section { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(1.4rem, 5vw, 4.5rem); }
-.settings-section { align-items: center; }
-.settings-section img { display: block; width: 100%; height: auto; border-radius: .8rem; border: 1px solid var(--rule); }
-.settings-section p { margin-bottom: 1.05rem; }
+.feature-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1.25rem; margin-bottom: 1.2rem; }
+.feature-heading h2 { margin: 0; }
+.feature-index { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.4rem; }
+.feature-index a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.65rem;
+  padding: .4rem .78rem;
+  border: 1px solid #313a53;
+  border-radius: .48rem;
+  background: #121828;
+  color: #d6e7fb;
+  font-size: .91rem;
+}
+.feature-index a:hover { background: #1c2b43; border-color: #527299; }
+.harbor-section, .feature { scroll-margin-top: 1.2rem; }
+.feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.85rem, 1.65vw, 1.3rem); }
+.feature { min-width: 0; border: 1px solid #2b3145; border-radius: .85rem; padding: clamp(1.05rem, 2.5vw, 1.9rem); background: #101420; }
+.feature:target { border-color: #7396c3; }
+.feature h3 { margin: 0 0 .8rem; font: 620 clamp(1.34rem, 2.2vw, 2rem)/1.15 var(--display); letter-spacing: -.04em; }
+.feature-list { margin: 0; padding-left: 1.05rem; color: var(--muted); line-height: 1.56; }
+.feature-list li + li { margin-top: .7rem; }
+.feature-list li::marker { color: #82b6f2; }
+.feature-list strong { color: #ebedf7; }
+.feature-list code { white-space: nowrap; font-size: .92em; }
+.feature-wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; gap: clamp(1rem, 3vw, 2.6rem); }
+.feature-media { min-width: 0; margin: 0; }
+.feature-media a { display: block; border-radius: .64rem; }
+.feature-media img { display: block; width: 100%; height: auto; border: 1px solid #283044; border-radius: inherit; }
+.feature-media a:hover img { border-color: #7396c3; }
+.feature-media figcaption { margin-top: .65rem; color: var(--muted); font-size: .88rem; }
+.setup-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(1.4rem, 5vw, 4.5rem); }
+.setup-section p { margin: 0 0 .65rem; line-height: 1.6; color: var(--muted); }
 .setup-section ol { margin: 0 0 .85rem; padding-left: 1.2rem; line-height: 1.7; }
 .setup-section li + li { margin-top: .25rem; }
 
@@ -88,7 +113,6 @@
   .demo-settings .demo-media img { max-width: 21rem; }
 }
 @media (max-width: 40rem) {
-  .feature-grid, .settings-section, .setup-section { grid-template-columns: 1fr; }
-  .settings-section img { grid-row: 2; }
+  .feature-grid, .feature-wide, .setup-section { grid-template-columns: 1fr; }
   .setup-section { gap: .35rem; }
 }
