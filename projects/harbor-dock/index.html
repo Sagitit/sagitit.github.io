@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Harbor Dock is a Windows 11 dock with live window previews, Quick Settings, configurable animations, and support for multiple displays.">
-  <meta name="theme-color" content="#08080a">
+  <meta name="theme-color" content="#0a0b10">
   <title>Harbor Dock — Sagitit</title>
   <link rel="icon" href="icon.png" type="image/png">
   <link rel="stylesheet" href="../../styles.css">
   <link rel="stylesheet" href="harbor.css">
+  <script src="demos.js" defer></script>
 </head>
 <body class="harbor-page">
   <header class="masthead wrap">
-    <a class="wordmark" href="../../">Sagitit</a>
+    <a class="wordmark" href="../../"><span class="studio-mark" aria-hidden="true"></span>Sagitit</a>
     <nav class="site-nav" aria-label="Projects">
       <a href="../../">Projects</a>
       <a href="./" aria-current="page">Harbor Dock</a>
@@ -21,32 +22,56 @@
   </header>
 
   <main class="wrap">
-    <section class="harbor-hero" aria-labelledby="harbor-title">
+    <section class="harbor-showcase" aria-labelledby="harbor-title">
       <div class="harbor-heading">
         <img class="app-icon" src="icon.png" alt="" width="256" height="256">
         <h1 id="harbor-title">Harbor Dock</h1>
-        <p>A glass dock for Windows 11. Switch apps, preview open windows, and reach desktop controls from the edge of your screen.</p>
+        <p>A glass dock for Windows 11 with live window previews, system controls, and motion you can tune.</p>
         <div class="download-actions">
           <a class="download-link" href="https://github.com/Sagitit/harbor-dock/releases/latest/download/HarborDock.exe">Download for Windows 11</a>
           <a class="secondary-link" href="https://github.com/Sagitit/harbor-dock/releases/latest">Release notes</a>
         </div>
       </div>
-      <figure class="dock-stage">
-        <img src="dock-detail.png" alt="Harbor Dock’s app icons next to a separate clock and system tray panel" width="876" height="100" fetchpriority="high">
-        <figcaption>App dock, clock, and system tray</figcaption>
-      </figure>
+      <article class="demo demo-dock" data-demo aria-labelledby="dock-demo-title">
+        <header class="demo-header">
+          <h2 id="dock-demo-title">Dock in motion</h2>
+          <button class="demo-toggle" type="button" hidden><span class="play-icon" aria-hidden="true"></span><span data-play-label>Play</span></button>
+        </header>
+        <div class="demo-media">
+          <img src="dock-poster.png" data-animation="dock.gif" alt="The pointer moves across Harbor Dock and the app icons expand" width="720" height="196" fetchpriority="high">
+        </div>
+        <div class="demo-caption">
+          <p>App icons grow as you hover, with the clock and tray on a separate glass panel.</p>
+          <a class="demo-original" href="dock.gif">Open dock GIF</a>
+          <p class="demo-status" role="status"></p>
+        </div>
+      </article>
+      <article class="demo demo-settings" data-demo aria-labelledby="settings-demo-title">
+        <header class="demo-header">
+          <h2 id="settings-demo-title">Quick Settings</h2>
+          <button class="demo-toggle" type="button" hidden><span class="play-icon" aria-hidden="true"></span><span data-play-label>Play</span></button>
+        </header>
+        <div class="demo-media">
+          <img src="quick-settings-poster.png" data-animation="quick-settings.gif" alt="Harbor Dock’s Quick Settings panel opens and its tiles are edited" width="440" height="600" decoding="async">
+        </div>
+        <div class="demo-caption">
+          <p>Open the panel from the tray and rearrange controls for your setup.</p>
+          <a class="demo-original" href="quick-settings.gif">Open Quick Settings GIF</a>
+          <p class="demo-status" role="status"></p>
+        </div>
+      </article>
     </section>
 
     <section class="harbor-section" aria-labelledby="features-title">
-      <h2 id="features-title">At the dock</h2>
+      <h2 id="features-title">Daily controls</h2>
       <div class="feature-grid">
         <article class="feature">
           <h3>Live window previews</h3>
           <p>Hover over an app to see its open windows, then pick the one you want to switch to.</p>
         </article>
         <article class="feature">
-          <h3>Quick Settings</h3>
-          <p>Adjust brightness, sound, and microphone levels, or open the calendar and notifications from the clock.</p>
+          <h3>Calendar and notifications</h3>
+          <p>Open the calendar from the clock, then view or dismiss notifications without leaving the dock.</p>
         </article>
         <article class="feature">
           <h3>Multiple displays</h3>
