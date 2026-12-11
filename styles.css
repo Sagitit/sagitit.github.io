@@ -63,11 +63,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   background: #10111a;
   transition: border-color .18s ease, background .18s ease;
 }
-.project-harbor { --project-accent: #b8ddff; }
+.project-dock { --project-accent: #b8ddff; }
 .project-afterimage { --project-accent: #dfcaff; }
 .project:hover { border-color: #59586d; background: #151723; }
 .project-art { width: 100%; height: auto; object-fit: cover; aspect-ratio: 2 / 1; display: block; background: #000; }
-.harbor-art {
+.dock-art {
   position: relative;
   display: grid;
   place-items: center;
@@ -75,7 +75,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   overflow: hidden;
   background: radial-gradient(ellipse at 50% -15%, #6b98d0 0, #253f75 39%, #111b38 70%, #090d1a 100%);
 }
-.harbor-art::before {
+.dock-art::before {
   content: '';
   position: absolute;
   z-index: -1;
@@ -85,8 +85,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   filter: blur(2rem);
   transform: rotate(-18deg);
 }
-.harbor-cover-icon { width: 19%; height: auto; margin-bottom: 13%; filter: drop-shadow(0 .55rem 1rem #03071498); }
-.harbor-cover-dock { width: 80%; height: auto; position: absolute; bottom: 9%; border-radius: .55rem; box-shadow: 0 .75rem 2rem #050916b0; }
+.dock-cover-icon { width: 19%; height: auto; margin-bottom: 13%; filter: drop-shadow(0 .55rem 1rem #03071498); }
+.dock-cover-dock { width: 80%; height: auto; position: absolute; bottom: 9%; border-radius: .55rem; box-shadow: 0 .75rem 2rem #050916b0; }
 .project-copy { display: flex; flex-direction: column; flex: 1; align-items: flex-start; padding: clamp(1.25rem, 2.6vw, 2.2rem); }
 .project h2 { margin: 0; font: 620 clamp(2rem, 4.6vw, 3.85rem)/.97 var(--display); letter-spacing: -.05em; }
 .project p { margin: .85rem 0 1.25rem; max-width: 39ch; color: var(--muted); font-size: 1.015rem; line-height: 1.6; }
