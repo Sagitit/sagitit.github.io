@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore Not Another Dock for Windows 11, including live previews, liquid glass, eight icon styles, Quick Settings, multi-display controls, and OLED care.">
+  <meta name="description" content="Not Another Dock for Windows 11 brings dock folders, live window previews, customizable glass, Quick Settings, and optional Codex and Claude Code usage widgets.">
   <meta name="theme-color" content="#0a0b10">
   <title>Not Another Dock — Sagitit</title>
   <link rel="canonical" href="https://sagitit.github.io/projects/not-another-dock/">
@@ -43,7 +43,7 @@
         </div>
         <div class="demo-caption">
           <p>App icons grow as you hover, with the clock and tray on a separate glass panel.</p>
-          <a class="demo-original" href="dock.gif">Open dock GIF</a>
+          <a class="demo-original" href="../harbor-dock/dock.gif">Open dock GIF</a>
           <p class="demo-status" role="status"></p>
         </div>
       </article>
@@ -57,7 +57,7 @@
         </div>
         <div class="demo-caption">
           <p>Open the panel from the tray and rearrange controls for your setup.</p>
-          <a class="demo-original" href="quick-settings.gif">Open Quick Settings GIF</a>
+          <a class="demo-original" href="../harbor-dock/quick-settings.gif">Open Quick Settings GIF</a>
           <p class="demo-status" role="status"></p>
         </div>
       </article>
@@ -66,13 +66,15 @@
     <section class="harbor-section" id="features" aria-labelledby="features-title">
       <div class="feature-heading">
         <h2 id="features-title">Explore the features</h2>
-        <a class="secondary-link" href="https://github.com/Sagitit/not-another-dock/releases/tag/v1.1.0">v1.1.0 release notes</a>
+        <a class="secondary-link" href="https://github.com/Sagitit/not-another-dock/releases/tag/v1.2.3">v1.2.3 patch notes</a>
       </div>
       <nav class="feature-index" aria-label="Feature topics">
         <a href="#apps">Apps and windows</a>
         <a href="#quick-settings">Quick Settings</a>
         <a href="#clock-and-tray">Clock and tray</a>
         <a href="#displays">Displays and hiding</a>
+        <a href="#widgets">Usage widgets</a>
+        <a href="#updates">Updates</a>
         <a href="#appearance">Appearance</a>
         <a href="#motion">Motion</a>
       </nav>
@@ -83,6 +85,7 @@
             <li><strong>Live window previews.</strong> Hover over an app to see its windows. Click a preview to switch to that window or use its close button. Minimized windows show their last available image.</li>
             <li><strong>Launch and switch.</strong> Click an icon to open, focus, or minimize an app, or cycle through its windows. Middle-click to open a new window.</li>
             <li><strong>Pin, reorder, and jump.</strong> Drag to reorder icons, move a running app to the pinned side, or drag a pin off the dock. Right-click for app actions and supported jump lists. You can hide unpinned running apps and adjust preview title size and weight.</li>
+            <li><strong>Dock folders.</strong> Hold one pin over the center of another to preview a folder, then drop to group them. Open the folder to launch apps, rename the folder, or move pins back to the dock.</li>
           </ul>
         </article>
         <article class="feature" id="quick-settings">
@@ -112,6 +115,21 @@
             <li><strong>Optional OLED care.</strong> Shift the dock a few pixels periodically and dim it after two minutes of inactivity.</li>
           </ul>
         </article>
+        <article class="feature" id="widgets">
+          <h3>Codex and Claude Code usage</h3>
+          <ul class="feature-list">
+            <li><strong>See quota and reset times.</strong> Use a wide widget to see two windows at once, or scroll on a compact widget to switch between them. Click for reset times and the age of the reading.</li>
+            <li><strong>Set up either widget.</strong> Codex uses your signed-in Codex CLI. Claude Code uses the local snapshot written by an optional status line helper. Turn either widget on in <strong>Settings → Widgets</strong>.</li>
+          </ul>
+          <p><a class="inline-link" href="https://github.com/Sagitit/not-another-dock/blob/v1.2.3/README.md#usage-widgets">Read the widget setup guide</a></p>
+        </article>
+        <article class="feature" id="updates">
+          <h3>Standalone updates</h3>
+          <ul class="feature-list">
+            <li><strong>Check from the dock.</strong> Open <strong>Settings → About</strong> to check for a new version. With the current unsigned build, download the installer from GitHub and choose <strong>Update</strong>.</li>
+            <li><strong>Signed builds.</strong> Automatic installation requires a valid Windows signature from the publisher selected when the dock was built.</li>
+          </ul>
+        </article>
         <article class="feature feature-wide" id="appearance">
           <div>
             <h3>Appearance and liquid glass</h3>
@@ -120,10 +138,11 @@
               <li><strong>Color and theme.</strong> Follow the Windows theme or choose light or dark icons. Set tile colors and tint monochrome or Material You glyphs with grayscale, your Windows accent, or each app’s colors.</li>
               <li><strong>Glass and layout.</strong> Choose frost, live liquid-glass refraction, or a plain color. Tune the bend, blur, color boost, tint darkness, and edge highlight. Adjust icon size, hover magnification and spread, spacing, thickness, corners, outline, opacity, and bottom gap.</li>
               <li><strong>Running indicators.</strong> Use a dot, a line, or no marker. Choose a color and whether app names appear on hover.</li>
+              <li><strong>Pill spacing.</strong> Use <strong>Settings → Look → Shape &amp; spacing → Space between pills</strong> to adjust the gaps between apps, widgets, and the clock and tray. Set it to <strong>0</strong> for one continuous dock with dividers.</li>
             </ul>
           </div>
           <figure class="feature-media">
-            <a href="icon-styles.png" aria-label="View the full-size icon style comparison">
+            <a href="../harbor-dock/icon-styles.png" aria-label="View the full-size icon style comparison">
               <img src="../harbor-dock/icon-styles.png" alt="Six Not Another Dock looks side by side, including flat, liquid glass, clay, monochrome, Material You, and freeform" width="1298" height="438" loading="lazy" decoding="async">
             </a>
             <figcaption>Six of the available icon styles</figcaption>
@@ -157,9 +176,9 @@
           <li>Open it and choose <strong>Install</strong> or <strong>Just run it</strong>.</li>
           <li>Right-click the dock to open Settings or turn on <strong>Start with Windows</strong>.</li>
         </ol>
-        <p>Installed copies can update in the background. Open <strong>Settings → About</strong> to check for updates, change automatic updates, or run the first-start guide again.</p>
+        <p>Already installed? Run the new installer and choose <strong>Update</strong>. Open <strong>Settings → About</strong> to check for updates or run the first-start guide again.</p>
         <p>Windows SmartScreen may show a prompt because the current release is unsigned.</p>
-        <p><a class="inline-link" href="https://github.com/Sagitit/not-another-dock/blob/v1.1.0/README.md#using-it">Usage reference and known limits</a></p>
+        <p><a class="inline-link" href="https://github.com/Sagitit/not-another-dock/blob/v1.2.3/README.md#using-it">Usage reference and known limits</a></p>
       </div>
     </section>
   </main>
