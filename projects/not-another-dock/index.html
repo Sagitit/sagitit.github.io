@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Not Another Dock: a fun, glassy dock for Windows 11</title>
-<meta name="description" content="A glassy dock for Windows 11 with widgets, Quick Settings and a tidy tray built in. Free, open source, 2.5 MB. Try the live dock right on this page.">
+<meta name="description" content="Try Not Another Dock for Windows 11. Put widgets, apps and the system tray on either side or along the bottom. Find files and Windows tools from the dock.">
 <meta name="page-type" content="software">
 <meta name="theme-color" content="#fbf7f1">
 <meta property="og:title" content="Not Another Dock">
@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/wallpaper.webp">
 <link rel="stylesheet" href="dock.css">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=141">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,6 +26,7 @@
 <header class="nav">
   <a class="brand" href="./"><img src="icon.png" alt="" width="36" height="36">Not Another Dock</a>
   <nav aria-label="Page">
+    <a href="#new">New in 1.4.1</a>
     <a href="#widgets">Widgets</a>
     <a href="#glass">Glass</a>
     <a href="#quick">Quick Settings</a>
@@ -38,7 +39,7 @@
 
   <section class="hero" aria-labelledby="hero-title">
     <h1 id="hero-title" class="rise">Your taskbar,<br><span class="serif">but make it</span> <span class="fun">fun.</span></h1>
-    <p class="lead rise">A glassy dock for Windows 11 with widgets, Quick Settings and a tidy tray built in. Free, open source, 2.5&nbsp;MB.</p>
+    <p class="lead rise">A free, open-source dock for Windows 11. Keep your apps, widgets and search within reach on the left, right or bottom of your screen.</p>
     <div class="actions rise">
       <a class="btn btn-ink" href="https://github.com/Sagitit/notanotherdock/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5l7.4-1v7H3zM11.4 4.3L21 3v8.5h-9.6zM3 12.5h7.4v7L3 18.5zM11.4 12.5H21V21l-9.6-1.3z"/></svg>Download for Windows 11</a>
       <a class="btn btn-line" href="https://github.com/Sagitit/notanotherdock">Peek at the code</a>
@@ -50,6 +51,44 @@
       <span class="sticker st-purple" style="--r:-7deg; left:31%; top:-26px" data-done="see?">this dock is live. go on, touch it</span>
       <span class="sticker st-blue" style="--r:5deg; right:12%; bottom:-24px">London weather, right there</span>
       <svg class="doodle" style="left:24%; top:-78px; width:96px" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 12 C 40 0, 82 20, 90 72"/><path d="M78 62 L 90 74 L 101 60"/></svg>
+    </div>
+  </section>
+
+  <section class="feature" id="new" aria-labelledby="edge-title">
+    <div class="copy">
+      <span class="sticker st-yellow" style="--r:-2deg">New in 1.4.1</span>
+      <h2 id="edge-title">Pick a <span class="serif">side.</span></h2>
+      <p>Move the dock to either edge in <b>Settings → Appearance → Shape &amp; spacing</b>. Side widgets stack the numbers under their icons. Hidden icons open beside the arrow, and the clock keeps its space when notifications arrive.</p>
+      <p>Keep maximized windows clear of the dock, or turn on auto-hide to get that space back.</p>
+    </div>
+    <div class="tile t-lilac" style="--r:1deg">
+      <div class="edge-demo">
+        <div class="edge-choice" role="radiogroup" aria-label="Preview dock position">
+          <label><input type="radio" name="edge" value="left" checked><span>Left</span></label>
+          <label><input type="radio" name="edge" value="right" id="edge-right"><span>Right</span></label>
+        </div>
+        <div class="edge-stack">
+          <img src="img/141-cpu.png" width="210" height="210" alt="CPU usage at 36%">
+          <img src="img/141-market.png" width="210" height="210" alt="Stock price and daily gain">
+          <img src="img/141-downloads.png" width="210" height="210" alt="Download at 72%">
+          <img src="img/141-weather.png" width="210" height="210" alt="Partly cloudy, 22 degrees">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature flip" id="search" aria-labelledby="find-title">
+    <div class="copy">
+      <h2 id="find-title">Type less. <span class="serif">Find more.</span></h2>
+      <p>Choose a shortcut in <b>Settings → Search</b>. Find apps, files and Windows tools like Disk Management. Backspace keeps matching results in place while Windows catches up.</p>
+      <p>Type <b>restart</b> to see the confirmation in the results. Cancel is selected first, so holding Enter won’t restart your PC.</p>
+    </div>
+    <div class="tile t-sky" style="--r:-1deg">
+      <div class="search-demo">
+        <div class="search-shot">
+          <img src="img/141-restart.png" width="720" height="316" alt="Search for restart with Cancel selected above Restart your PC?">
+        </div>
+      </div>
     </div>
   </section>
 
@@ -163,7 +202,7 @@
   </section>
 
   <section class="facts" aria-label="Facts">
-    <div class="fact t-peach" style="--r:-2deg"><b>2.5 MB</b><span class="serif">one program, in Rust</span></div>
+    <div class="fact t-peach" style="--r:-2deg"><b>3.2 MB</b><span class="serif">one program, in Rust</span></div>
     <div class="fact t-sky" style="--r:1.5deg"><b>240 Hz</b><span class="serif">as smooth as your screen</span></div>
     <div class="fact t-mint" style="--r:-1deg"><b>Free</b><span class="serif">and open source</span></div>
   </section>
@@ -173,7 +212,7 @@
       <img src="icon.png" alt="" width="112" height="112">
       <h2 id="close-title">Go on, <span class="serif">try it.</span></h2>
       <a class="btn btn-ink" href="https://github.com/Sagitit/notanotherdock/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5l7.4-1v7H3zM11.4 4.3L21 3v8.5h-9.6zM3 12.5h7.4v7L3 18.5zM11.4 12.5H21V21l-9.6-1.3z"/></svg>Download for Windows 11</a>
-      <p>Version 1.2.4. Windows 11 only. The dock on this page is a demo with made-up numbers; the real one reads yours.</p>
+      <p>Version 1.4.1 for Windows 11. The installer is unsigned. Demos and screenshots use sample data.</p>
     </div>
   </section>
 </main>

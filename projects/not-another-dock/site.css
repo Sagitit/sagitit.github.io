@@ -223,3 +223,28 @@ main { max-width: calc(var(--max) + var(--gutter) * 2); margin: 0 auto; padding:
 .band .sticker { box-shadow: 0 8px 16px -8px rgb(0 0 0 / .6); }
 .band .gchip[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--ink), 0 0 0 7px #fff; }
 .band .glass-window { box-shadow: 0 30px 60px -30px rgb(0 0 0 / .7); }
+
+/* App captures on the same wallpaper as the interactive examples. */
+#new .sticker { margin-bottom: 22px; }
+.edge-demo, .search-demo { position: relative; isolation: isolate; display: grid; align-items: center; border-radius: 22px; background: #37275f url(img/wallpaper.webp) center / cover; }
+.edge-demo { padding: 20px; }
+.edge-stack { display: grid; gap: 6px; width: clamp(68px, 12vw, 88px); justify-self: start; }
+.edge-stack img, .search-shot { height: auto; background: rgb(17 13 30 / .71); backdrop-filter: blur(28px); box-shadow: inset 0 0 0 1px #ffffff1a, 0 6px 20px #15032429; }
+.edge-stack img { border-radius: 29%; }
+.edge-choice { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%,-50%); display: flex; padding: 4px; border-radius: 30px; background: var(--paper); font: 600 16px/1.5 var(--display); }
+.edge-choice label { position: relative; cursor: pointer; }
+.edge-choice input { position: absolute; width: 1px; opacity: 0; }
+.edge-choice span { display: block; border-radius: 28px; padding: 8px 17px; }
+.edge-choice input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.edge-choice:has(#edge-right:checked) + .edge-stack { justify-self: end; }
+.edge-choice input:checked + span { background: var(--ink); color: white; }
+.search-demo { padding: 14% 7%; justify-items: center; background-position: 50% 80%; }
+.search-shot { position: relative; border-radius: 5% / 11%; width: min(100%, 440px); }
+.search-shot img { height: auto; position: relative; }
+.search-shot::before { content: ""; position: absolute; inset: 37.5% 1.6% 34%; background: #ffffff21; border-radius: 3% / 24%; }
+@media (max-width: 640px) {
+  #new .tile, #search .tile { padding: 10px; border-radius: 26px; }
+  .edge-demo { padding: 12px 12px 76px; }
+  .edge-choice { inset: auto auto 12px 50%; transform: translateX(-50%); }
+  .search-demo { padding-inline: 3%; }
+}
