@@ -225,7 +225,7 @@ main { max-width: calc(var(--max) + var(--gutter) * 2); margin: 0 auto; padding:
 .band .glass-window { box-shadow: 0 30px 60px -30px rgb(0 0 0 / .7); }
 
 /* App captures on the same wallpaper as the interactive examples. */
-#new .sticker { margin-bottom: 22px; }
+#new .copy .sticker { margin-bottom: 22px; }
 .edge-demo, .search-demo { position: relative; isolation: isolate; display: grid; align-items: center; border-radius: 22px; background: #37275f url(img/wallpaper.webp) center / cover; }
 .edge-demo { padding: 20px; }
 .edge-stack { display: grid; gap: 6px; width: clamp(68px, 12vw, 88px); justify-self: start; }
@@ -243,8 +243,27 @@ main { max-width: calc(var(--max) + var(--gutter) * 2); margin: 0 auto; padding:
 .search-shot img { height: auto; position: relative; }
 .search-shot::before { content: ""; position: absolute; inset: 37.5% 1.6% 34%; background: #ffffff21; border-radius: 3% / 24%; }
 @media (max-width: 640px) {
-  #new .tile, #search .tile { padding: 10px; border-radius: 26px; }
+  #position .tile, #new .tile, #search .tile { padding: 10px; border-radius: 26px; }
   .edge-demo { padding: 12px 12px 76px; }
   .edge-choice { inset: auto auto 12px 50%; transform: translateX(-50%); }
   .search-demo { padding-inline: 3%; }
+}
+
+/* Recordings and full-size captures use the same frames as the live docks. */
+#trailer video, .captures img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.captures { display: flex; flex-direction: column-reverse; gap: 18px; }
+.capture-picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.capture-picks label { position: relative; cursor: pointer; }
+.capture-picks input { position: absolute; opacity: 0; width: 1px; }
+.capture-picks span { display: block; padding: 8px 13px; border-radius: 24px; background: var(--paper); font: 600 16px/1.4 var(--display); }
+.capture-picks input:checked + span { background: var(--ink); color: white; }
+.capture-picks input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.captures a { cursor: zoom-in; }
+.captures:has(input:checked) a { display: none; }
+.captures:has([value="profiles"]:checked) a[href="media/profiles.png"],
+.captures:has([value="search"]:checked) a[href="media/search.png"],
+.captures:has([value="appearance"]:checked) a[href="media/appearance.png"] { display: block; }
+@media (max-width: 640px) {
+  .capture-picks span { font-size: 14px; padding: 7px 8px; }
+  #new .tile { padding-top: 22px; }
 }

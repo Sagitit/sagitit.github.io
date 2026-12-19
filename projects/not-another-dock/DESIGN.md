@@ -1,6 +1,6 @@
 # Not Another Dock v2: "Playground"
 
-A light, playful page where every section has a live copy of the dock to play with. No videos.
+A light, playful page with live docks, a silent trailer and Windows screenshots. Keep the trailer video-only and preserve the interactive examples.
 
 ## Files
 - `index.html` the page. Each `<div class="screen">` is a small desktop with its own live dock.
