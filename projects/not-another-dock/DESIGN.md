@@ -1,27 +1,5 @@
-# Not Another Dock v2: "Playground"
+# Not Another Dock project page
 
-A light, playful page where every section has a live copy of the dock to play with. No videos.
+Edit index.html, site.css and site.js for the product tour. The interactive preview uses dock.js, dock.css and sample assets under img/. The homepage also uses icon.png and dock-detail.png.
 
-## Files
-- `index.html` the page. Each `<div class="screen">` is a small desktop with its own live dock.
-- `dock.js` / `dock.css` the live dock: islands, magnify, widget menus, drag, Quick Settings, hidden tray icons, five glass styles. Options are explained at the top of `dock.js`.
-- `site.js` / `site.css` the page around it: scroll pop-ins, glass chips, the fake Settings window that drives the last dock.
-- `img/` icons cut from the real recordings (no private data), plus the orchid wallpaper.
-
-## Tokens
-| Name | Value | Use |
-|---|---|---|
-| paper | `#fbf7f1` | page |
-| ink | `#1d1a24` | text, dark band, primary button |
-| ink-2 | `#4a4456` | body copy |
-| lilac / sky / peach / mint / butter | `#e9d9ff` `#d6ecff` `#ffe1d6` `#e2f7dd` `#fff1c2` | section tiles |
-| blobs | `#c98bff` `#7cc4ff` `#ffb38a` | drifting background, close card gradient |
-
-Type: Bricolage Grotesque (800 headlines, 600 UI, 400 body) with Instrument Serif italic for the second half of each headline. The dock itself uses Segoe UI, like Windows.
-
-## Rules
-- Tiles and stickers sit slightly tilted and straighten on hover. Buttons have a hard offset shadow and press down.
-- Every section's dock shows one feature. Hint stickers change to a thank-you when the visitor tries it.
-- Never show Liquid glass. Weather is London. Numbers are demo values, and the close says so.
-- Phones: each dock drops islands (`data-hide-sm`) and apps (`data-apps-sm`) so icons stay a readable size.
-- Reduced motion: no blob drift, no pop-ins, no wiggle; the dock still works, without animation.
+Keep the trailer and Settings tour in media/ video-only. Check for personal information before publishing screenshots or recordings. Use the latest stable Windows build for the Settings gallery. Test both players, background switches and tray controls on narrow and wide screens.
