@@ -5,7 +5,7 @@
   const S = (id) => window.NAD.screens.get(id);
 
   // Things spring into place as they scroll in
-  const pops = document.querySelectorAll('.tile, .band, .fact, .close-card, .feature .copy, .chips .sticker, .tile > .sticker, .hero-stage > .sticker');
+  const pops = document.querySelectorAll('.wide .copy, .tile, .band, .fact, .close-card, .feature .copy, .chips .sticker, .tile > .sticker, .hero-stage > .sticker');
   pops.forEach((el) => el.classList.add('pop-in'));
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
@@ -32,10 +32,11 @@
 
   // Hint stickers say thanks once the visitor tries the thing
   document.querySelectorAll('.sticker[data-done]').forEach((st) => {
-    const screen = st.parentElement.querySelector('.screen');
+    const screen = st.closest('section').querySelector('.screen');
     if (!screen) return;
     const done = () => { st.textContent = st.dataset.done; st.classList.add('done'); };
-    screen.addEventListener(st.closest('.hero-stage') ? 'pointermove' : 'click', done, { once: true });
+    screen.addEventListener(st.closest('.hero-stage, #previews') ? 'pointermove' : 'click', done, { once: true });
+    st.closest('section').querySelectorAll('.try').forEach((b) => b.addEventListener('click', done, { once: true }));
   });
 
   // Glass chips

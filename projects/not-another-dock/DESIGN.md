@@ -5,6 +5,7 @@ A light, playful page with live docks, a silent trailer and Windows screenshots.
 ## Files
 - `index.html` the page. Each `<div class="screen">` is a small desktop with its own live dock.
 - `dock.js` / `dock.css` the live dock: islands, magnify, widget menus, drag, Quick Settings, hidden tray icons, five glass styles. Options are explained at the top of `dock.js`.
+- `demos.js` the bigger demos on top of those docks: the genie (same arithmetic as the app's `src/genie.rs`), typo search, window previews and the icon style picker. Their styles are at the end of `site.css`; the icon styles are at the end of `dock.css`.
 - `site.js` / `site.css` the page around it: scroll pop-ins, glass chips, the fake Settings window that drives the last dock.
 - `img/` icons cut from the real recordings (no private data), plus the orchid wallpaper.
 
@@ -22,6 +23,8 @@ Type: Bricolage Grotesque (800 headlines, 600 UI, 400 body) with Instrument Seri
 ## Rules
 - Tiles and stickers sit slightly tilted and straighten on hover. Buttons have a hard offset shadow and press down.
 - Every section's dock shows one feature. Hint stickers change to a thank-you when the visitor tries it.
+- Buttons that drive a dock sit under it in the same tile, so the result is in view.
+- Only the genie plays by itself, once, when it scrolls into view.
 - Never show Liquid glass. Weather is London. Numbers are demo values, and the close says so.
 - Phones: each dock drops islands (`data-hide-sm`) and apps (`data-apps-sm`) so icons stay a readable size.
 - Reduced motion: no blob drift, no pop-ins, no wiggle; the dock still works, without animation.

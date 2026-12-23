@@ -141,3 +141,33 @@
 .h-ico.ok::after { content: ""; position: absolute; left: 50%; top: 50%; margin: 1px 0 0 1px; width: 12px; height: 12px; border-radius: 50%; background: #16a34a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.2 6.2l1.8 1.8 3.8-4' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; box-shadow: 0 0 0 1px rgb(0 0 0 / .25); }
 .h-ico img[src*="h-amd"] { border-radius: 3px; }
 .w-cloud { width: 30px; height: 21px; display: block; }
+
+/* Icon styles, for screens with data-icons. Each icon sets --a and --b (its tile) and --own (its colour without one). */
+.ico { position: absolute; left: 0; bottom: 0; display: grid; place-items: center; border-radius: 24%; pointer-events: none; color: #fff; }
+.ico::before, .ico::after { content: ""; position: absolute; inset: 0; border-radius: inherit; transition: background-color .3s, box-shadow .3s, opacity .3s; }
+.ico svg { position: relative; z-index: 1; width: .58em; height: .58em; transition: width .3s cubic-bezier(.34,1.56,.64,1), height .3s cubic-bezier(.34,1.56,.64,1), color .3s, translate .3s; }
+.ico .k1 { fill: #ffc83d; } .ico .k2 { fill: #1a86d9; }
+.ico::before { background: linear-gradient(var(--a), var(--b)); box-shadow: 0 .05em .14em rgb(0 0 0 / .3); }
+.ico::after { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12); }
+.desk[data-icons="clear"] .ico::before { background: linear-gradient(rgb(255 255 255 / .2), rgb(255 255 255 / .05) 50%, rgb(255 255 255 / .12)); box-shadow: none; }
+.desk[data-icons="clear"] .ico::after { box-shadow: inset .025em .03em 0 rgb(255 255 255 / .75), inset -.02em -.025em 0 rgb(255 255 255 / .5), inset 0 0 0 1px rgb(255 255 255 / .3); }
+.desk[data-icons="glass"] .ico::after { background: linear-gradient(rgb(255 255 255 / .22), transparent 50%); box-shadow: inset .025em .03em .02em rgb(255 255 255 / .6), inset -.02em -.025em .02em rgb(255 255 255 / .35), 0 0 0 1px rgb(0 0 0 / .2); }
+.desk[data-icons="glass"] .ico svg { filter: drop-shadow(0 .025em .02em rgb(0 0 0 / .35)); }
+.desk[data-icons="clay"] .ico { border-radius: 34%; }
+.desk[data-icons="clay"] .ico::before { box-shadow: 0 .07em .12em rgb(0 0 0 / .4); }
+.desk[data-icons="clay"] .ico::after { box-shadow: inset .03em .07em .1em rgb(255 255 255 / .38), inset -.03em -.08em .12em rgb(0 0 0 / .4); }
+.desk[data-icons="clay"] .ico svg { filter: drop-shadow(0 .035em .03em rgb(0 0 0 / .4)) drop-shadow(0 -.012em 0 rgb(255 255 255 / .5)); }
+.desk[data-icons="raised"] .ico::before { bottom: .09em; box-shadow: 0 .09em 0 color-mix(in srgb, var(--b) 62%, #000), 0 .14em .1em rgb(0 0 0 / .45); }
+.desk[data-icons="raised"] .ico::after { bottom: .09em; box-shadow: inset 0 .025em 0 rgb(255 255 255 / .35), inset 0 -.015em 0 rgb(255 255 255 / .16); }
+.desk[data-icons="raised"] .ico svg { translate: 0 -.045em; filter: drop-shadow(0 .04em .02em rgb(0 0 0 / .45)); }
+.desk[data-icons="mono"] .ico::before { background: linear-gradient(#2a2a2d, #131315); }
+.desk[data-icons="mono"] .ico::after { box-shadow: inset 0 1px 0 rgb(255 255 255 / .24); }
+.desk[data-icons="material"] .ico { color: #dcc5ff; }
+.desk[data-icons="material"] .ico::before { background: #3d2a5e; box-shadow: none; }
+.desk[data-icons="material"] .ico::after { opacity: 0; }
+:is(.desk[data-icons="clear"], .desk[data-icons="mono"], .desk[data-icons="material"]) .ico .k1 { fill: currentColor; opacity: .62; }
+:is(.desk[data-icons="clear"], .desk[data-icons="mono"], .desk[data-icons="material"]) .ico .k2 { fill: currentColor; }
+.desk[data-icons="freeform"] .ico { color: var(--own); }
+.desk[data-icons="freeform"] .ico::before, .desk[data-icons="freeform"] .ico::after { opacity: 0; }
+.desk[data-icons="freeform"] .ico svg { width: .88em; height: .88em; filter: drop-shadow(0 .03em .04em rgb(0 0 0 / .35)); }
+@media (prefers-reduced-motion: reduce) { .ico svg, .ico::before, .ico::after { transition: none; } }
