@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/wallpaper.webp">
-<link rel="stylesheet" href="dock.css?v=150">
-<link rel="stylesheet" href="site.css?v=150">
+<link rel="stylesheet" href="dock.css?v=151">
+<link rel="stylesheet" href="site.css?v=151">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,7 +42,7 @@
     <h1 id="hero-title" class="rise">Your taskbar,<br><span class="serif">but make it</span> <span class="fun">fun.</span></h1>
     <p class="lead rise">A free, open-source dock for Windows 11. Keep your apps, widgets and search within reach on the left, right or bottom of your screen.</p>
     <div class="actions rise">
-      <a class="btn btn-ink" href="https://github.com/Sagitit/notanotherdock/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5l7.4-1v7H3zM11.4 4.3L21 3v8.5h-9.6zM3 12.5h7.4v7L3 18.5zM11.4 12.5H21V21l-9.6-1.3z"/></svg>Download for Windows 11</a>
+      <a class="btn btn-ink" href="https://github.com/Sagitit/notanotherdock/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download for Windows 11</a>
       <a class="btn btn-line" href="#trailer">▶ Watch the trailer</a>
       <a class="btn btn-line" href="https://github.com/Sagitit/notanotherdock">Peek at the code</a>
     </div>
@@ -130,14 +130,14 @@
   <section class="feature" id="trailer" aria-labelledby="trailer-title">
     <div class="copy">
       <h2 id="trailer-title">Take it for <span class="serif">a spin.</span></h2>
-      <p>Watch icons grow under the pointer, see a widget shrink to fit and take a peek inside Quick Settings.</p>
-      <p>The trailer is from an earlier version. <a href="#new">See what’s new in 1.5.0</a>.</p>
+      <p>Watch windows pour into their icons, search forgive a slip and all eight icon styles go by.</p>
+      <p>The trailer is filmed from the live docks on this page, and the apps in it are made up.</p>
     </div>
     <div class="tile t-peach" style="--r:1deg">
       <span class="sticker st-white" style="--r:5deg; right:8%; top:-18px">32 seconds · no sound</span>
       <div class="window">
-        <video controls muted playsinline preload="none" poster="media/trailer.jpg" width="1920" height="1080" aria-label="Silent trailer showing icon magnification, widget resizing, the tray and Quick Settings" src="media/trailer.mp4">
-          <a href="media/trailer.mp4">Watch the silent trailer</a>
+        <video controls muted playsinline preload="none" poster="media/trailer.jpg?v=151" width="1920" height="1080" aria-label="Silent trailer showing icon magnification, the minimize effect, search, window previews, icon styles and Quick Settings" src="media/trailer.mp4?v=151">
+          <a href="media/trailer.mp4?v=151">Watch the silent trailer</a>
         </video>
       </div>
     </div>
@@ -160,7 +160,7 @@
         </div>
         <a class="window" href="media/profiles.png"><img loading="lazy" src="media/profiles.png" width="1284" height="892" alt="Profiles, layout presets and backup controls. Open full size."></a>
         <a class="window" href="media/search.png"><img loading="lazy" src="media/search.png" width="1284" height="892" alt="Search shortcut, placement and learning options. Open full size."></a>
-        <a class="window" href="media/appearance.png"><img loading="lazy" src="media/appearance.png" width="1284" height="892" alt="Appearance settings for icon styles, size and shape. Open full size."></a>
+        <a class="window" href="media/appearance.png"><img loading="lazy" src="media/appearance.png?v=151" width="1284" height="892" alt="Appearance settings for icon styles, size and shape. Open full size."></a>
       </div>
     </div>
   </section>
@@ -307,7 +307,7 @@
     <div class="close-card">
       <img src="icon.png" alt="" width="112" height="112">
       <h2 id="close-title">Go on, <span class="serif">try it.</span></h2>
-      <a class="btn btn-ink" href="https://github.com/Sagitit/notanotherdock/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5l7.4-1v7H3zM11.4 4.3L21 3v8.5h-9.6zM3 12.5h7.4v7L3 18.5zM11.4 12.5H21V21l-9.6-1.3z"/></svg>Download for Windows 11</a>
+      <a class="btn btn-ink" href="https://github.com/Sagitit/notanotherdock/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download for Windows 11</a>
       <p>Version 1.5.0 for Windows 11. Standalone updates use Minisign. The installer has no Windows Authenticode certificate, so SmartScreen may show an unknown publisher warning.</p>
       <p>Interactive demos use sample data. <a href="https://github.com/Sagitit/notanotherdock/blob/main/GUIDE.md">Read the user guide</a>.</p>
     </div>
@@ -319,8 +319,8 @@
   <nav aria-label="Footer"><a href="https://github.com/Sagitit/notanotherdock">GitHub</a><a href="https://github.com/Sagitit/notanotherdock/releases">Release notes</a><a href="../../">More projects</a></nav>
 </footer>
 
-<script src="dock.js?v=150" defer></script>
-<script src="demos.js?v=150" defer></script>
-<script src="site.js?v=150" defer></script>
+<script src="dock.js?v=151" defer></script>
+<script src="demos.js?v=151" defer></script>
+<script src="site.js?v=151" defer></script>
 </body>
 </html>

@@ -257,12 +257,13 @@
   const app = (name, color, inner) => ({ name, kind: 'App', rank: 0, icon: tile(color, inner) });
   const setting = (name) => ({ name, kind: 'Windows settings', rank: 1, icon: plain(NAD.I.gear) });
   const file = (name, where) => ({ name, kind: where, rank: 2, icon: plain(line(doc)) });
-  const letter = (t) => `<b>${t}</b>`;
+  // Real app names, so the slips make sense, but made-up icons
   const ITEMS = [
-    app('Excel', '#1b8f56', letter('X')), app('Word', '#2b66c9', letter('W')), app('PowerPoint', '#c9492d', letter('P')), app('Outlook', '#1877c9', letter('O')),
-    app('Visual Studio Code', '#1f86d1', line('<path d="M9 7.5L4.5 12 9 16.5M15 7.5l4.5 4.5-4.5 4.5"/>')),
-    app('Task Manager', '#3f6fb5', NAD.I.chart), app('Calculator', '#5a6270', line('<rect x="6" y="3.5" width="12" height="17" rx="2"/><path d="M9 7.5h6M9.5 12h.01M14.5 12h.01M9.5 16h.01M14.5 16h.01"/>')),
-    app('Notepad', '#4b9fd6', line(doc)), app('Paint', '#b2569a', NAD.I.pencil), app('Steam', '#17507e', letter('S')), app('Discord', '#5865f2', letter('D')),
+    app('Excel', '#7b4fe0', line('<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M4 14.5h16M10 5v14"/>')), app('Word', '#c2557f', line('<path d="M5 6h14M5 10h14M5 14h14M5 18h8"/>')),
+    app('PowerPoint', '#3c7f9e', line('<path d="M4 4h16M5.5 4v10h13V4M12 14v3M8.5 20.5L12 17l3.5 3.5"/>')), app('Outlook', '#a9672a', line('<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>')),
+    app('Visual Studio Code', '#54607a', line('<path d="M9 7.5L4.5 12 9 16.5M15 7.5l4.5 4.5-4.5 4.5"/>')),
+    app('Task Manager', '#8a5bb8', NAD.I.chart), app('Calculator', '#5a6270', line('<rect x="6" y="3.5" width="12" height="17" rx="2"/><path d="M9 7.5h6M9.5 12h.01M14.5 12h.01M9.5 16h.01M14.5 16h.01"/>')),
+    app('Notepad', '#2f8a86', line(doc)), app('Paint', '#b2569a', NAD.I.pencil), app('Steam', '#3f8a5f', line('<rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4M15 13.5h.01M17.5 11.5h.01"/>')), app('Discord', '#c9742f', NAD.I.bubble),
     app('Event Viewer', '#6d7680', line(doc)), app('Disk Management', '#6d7680', NAD.I.chip), app('Snipping Tool', '#7a56c4', NAD.I.snip),
     setting('Bluetooth settings'), setting('Display settings'), setting('Sound settings'), setting('Storage settings'), setting('Night light settings'), setting('Default apps'),
     file('Budget 2027.xlsx', 'Documents'), file('Boarding pass.pdf', 'Downloads'), file('Holiday photos', 'Pictures'), file('Invoice March.pdf', 'Documents'), file('Team notes.docx', 'OneDrive'),
@@ -436,7 +437,7 @@
     const s = S('s-previews');
     if (!s) return;
     const OPEN = { 0: ['photos', 'downloads'], 1: ['timer'], 2: ['chat'], 5: ['notes', 'chat', 'timer'] };
-    const NAMES = { 0: 'Files', 1: 'Focus timer', 2: 'Discord', 5: 'Claude' };
+    const NAMES = { 0: 'Files', 1: 'Focus timer', 2: 'Group chat', 5: 'Browser' };
     const start = JSON.stringify(OPEN);
     const panel = el('div', 'peek glass');
     const mark = el('i', 'peek-mark');

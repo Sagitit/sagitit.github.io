@@ -7,7 +7,8 @@ A light, playful page with live docks, a silent trailer and Windows screenshots.
 - `dock.js` / `dock.css` the live dock: islands, magnify, widget menus, drag, Quick Settings, hidden tray icons, five glass styles. Options are explained at the top of `dock.js`.
 - `demos.js` the bigger demos on top of those docks: the genie (same arithmetic as the app's `src/genie.rs`), typo search, window previews and the icon style picker. Their styles are at the end of `site.css`; the icon styles are at the end of `dock.css`.
 - `site.js` / `site.css` the page around it: scroll pop-ins, glass chips, the fake Settings window that drives the last dock.
-- `img/` icons cut from the real recordings (no private data), plus the orchid wallpaper.
+- `img/` widget pictures and the orchid wallpaper. App icons are shapes in `dock.js` (`ART`).
+- `media/trailer.mp4` is filmed from the live docks, so it shows the same made-up apps.
 
 ## Tokens
 | Name | Value | Use |
@@ -21,6 +22,7 @@ A light, playful page with live docks, a silent trailer and Windows screenshots.
 Type: Bricolage Grotesque (800 headlines, 600 UI, 400 body) with Instrument Serif italic for the second half of each headline. The dock itself uses Segoe UI, like Windows.
 
 ## Rules
+- Never show a real app's icon or logo, in the docks, the pictures or the trailer. The apps are made up. Real names are fine where the text needs them (Excel in the search demo).
 - Tiles and stickers sit slightly tilted and straighten on hover. Buttons have a hard offset shadow and press down.
 - Every section's dock shows one feature. Hint stickers change to a thank-you when the visitor tries it.
 - Buttons that drive a dock sit under it in the same tile, so the result is in view.
