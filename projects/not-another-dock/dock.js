@@ -8,7 +8,7 @@
 //   data-mods                the dock's islands in order: claude, codex, apps, weather, tray ...
 //   data-can                 what the visitor may do: magnify menu drag quick tray
 //   data-glass               starting glass: acrylic, mica, dark, light, clear
-//   data-icons               draw the icons in one of the app's icon styles instead of using pictures:
+//   data-icons               which of the app's icon styles to draw the icons in (default raised):
 //                            filled, clear, glass, clay, raised, mono, material, freeform
 // The genie, search and window preview demos build on these screens in demos.js.
 window.NAD = (() => {
@@ -36,45 +36,51 @@ window.NAD = (() => {
     music: svg('<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/>'),
     phones: svg('<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6.5" rx="1.5"/><rect x="17" y="14" width="4" height="6.5" rx="1.5"/>'),
     chip: svg('<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>'),
+    cloud: svg('<path d="M7 18.5h10a4.3 4.3 0 0 0 .6-8.5A6 6 0 0 0 6.2 9.7 4.5 4.5 0 0 0 7 18.5z"/>'),
+    bubble: svg('<path d="M6 4.5h12A2.5 2.5 0 0 1 20.5 7v7a2.5 2.5 0 0 1-2.5 2.5h-5l-4.5 4v-4H6A2.5 2.5 0 0 1 3.5 14V7A2.5 2.5 0 0 1 6 4.5z"/>'),
+    gauge: svg('<path d="M5 18.5a9 9 0 1 1 14 0"/><path d="M12 14l3.5-4.5"/>'),
     chart: svg('<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'),
   };
   const IMG = 'img/';
   const DASH = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="10" height="5" rx="1.2" fill="currentColor" opacity=".75"/><rect x="3" y="17" width="18" height="1.6" rx=".8" fill="currentColor" opacity=".55"/></svg>';
-  const APPS = ['files', 'circles', 'discord', 'steam', 'chatgpt', 'claude', 'asterisk', 'stack'];
-  // The same apps as shapes, so that dock.css can draw them in every icon style:
+  // Made-up apps. Never put a real app's icon on this page.
+  const APPS = ['files', 'timer', 'chat', 'games', 'music', 'browser', 'notes', 'mail'];
+  // Each one is a shape, so that dock.css can draw it in every icon style:
   // [top colour, bottom colour, colour without a tile, shape]
-  const FILLED = (d, box = 24) => `<svg viewBox="0 0 ${box} ${box}" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
+  const shape = (inner) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
   const ART = {
-    files: ['#55513f', '#38362b', '#ffc83d', '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="k1" d="M2 6.2C2 5 2.9 4 4.1 4h4.4c.6 0 1.1.2 1.5.6L11.6 6H20c1.1 0 2 .9 2 2v10c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2z"/><path class="k2" d="M6.5 20v-3.6c0-1.3 1-2.4 2.4-2.4h6.2c1.3 0 2.4 1 2.4 2.4V20z"/></svg>'],
-    circles: ['#2b2b2b', '#101010', '#ffffff', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="12" cy="12" r="6.6"/><circle cx="12" cy="12" r="2.8"/></svg>'],
-    discord: ['#6a75ff', '#4a50e0', '#7d87ff', FILLED('M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z')],
-    steam: ['#1b2a57', '#1b7db0', '#ffffff', FILLED('M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z')],
-    chatgpt: ['#6c6b75', '#494853', '#ffffff', FILLED('M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z')],
-    claude: ['#e38a70', '#cb6349', '#e8876a', FILLED('m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z')],
-    asterisk: ['#4f5cf0', '#3437b8', '#8c95ff', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8"/></svg>'],
-    stack: ['#2b2b2b', '#101010', '#ffffff', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3.5 5.5c5 2.2 12 2.2 17 0M3.5 11.5c5 2.2 12 2.2 17 0M3.5 17.5c5 2.2 12 2.2 17 0"/></svg>'],
+    files: ['#9a7bf0', '#6b45cf', '#b79cff', shape('<path fill="currentColor" stroke="none" opacity=".62" d="M2 7a3 3 0 0 1 3-3h4l2.5 3H19a3 3 0 0 1 3 3v2H2z"/><rect fill="currentColor" stroke="none" x="2" y="9.5" width="20" height="11" rx="3"/>')],
+    timer: ['#f27f9d', '#cf4470', '#ff9ab4', shape('<circle cx="12" cy="13.5" r="8"/><path d="M12 13.5V9M9.5 2h5"/>')],
+    chat: ['#f6a552', '#d9742a', '#ffb870', shape('<path fill="currentColor" stroke="none" d="M6 3h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-4l-6 5v-5H6a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4z"/><path class="cut" stroke-width="2" d="M7 8.2h10M7 12h6"/>')],
+    games: ['#4fb58d', '#237a5c', '#74dbb2', shape('<rect x="2" y="6" width="20" height="13" rx="6"/><path d="M8 10.2v4.6M5.7 12.5h4.6"/><path stroke-width="3" d="M15 14h.01M18 11h.01"/>')],
+    music: ['#3e4a78', '#222a4d', '#9fb2ff', shape('<path stroke-width="3" d="M3.5 10v4M9.2 5v14M14.8 8v8M20.5 10.5v3"/>')],
+    browser: ['#57a9ee', '#2a6fc4', '#7fc2ff', shape('<circle cx="12" cy="12" r="9.5"/><path stroke-width="2" d="M2.5 12h19M12 2.5c5.5 5.5 5.5 13.5 0 19M12 2.5c-5.5 5.5-5.5 13.5 0 19"/>')],
+    notes: ['#5fc2c9', '#2b8b98', '#86e3e8', shape('<path fill="currentColor" stroke="none" d="M6.5 2H14l6 6v11a3 3 0 0 1-3 3H6.5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z"/><path class="cut" stroke-width="2" d="M7.5 11.5h8M7.5 16h5"/>')],
+    mail: ['#e76f5c', '#b8402f', '#ff9584', shape('<rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M3 7l9 6.5L21 7"/>')],
   };
   const drawn = (a) => `<span class="ico" style="--a:${ART[a][0]};--b:${ART[a][1]};--own:${ART[a][2]}">${ART[a][3]}</span>`;
   // Fluent-style weather cloud, drawn so it stays sharp at any size
   const CLOUD = '<svg class="w-cloud" viewBox="0 0 32 22" aria-hidden="true"><defs><linearGradient id="nadcl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfcff"/><stop offset="1" stop-color="#cfc8e6"/></linearGradient></defs><path fill="url(#nadcl)" d="M8.5 21h16a6.5 6.5 0 0 0 1.1-12.9A8 8 0 0 0 10.4 6.6 6.2 6.2 0 0 0 8.5 21z"/></svg>';
+  const SHIELD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#7fb4ff" d="M12 2l8 3v6.5c0 5-3.5 8.5-8 10.5-4.5-2-8-5.5-8-10.5V5z"/></svg>';
+  // Hidden tray icons, made up too: [icon, name]
   const HIDDEN = [
-    ['amd', 'AMD Software'], ['shield', 'Windows Security'], ['volume', 'Volume mixer'], ['chatgpt', 'ChatGPT'],
-    ['amd2', 'AMD Adrenalin'], ['discord', 'Discord'], ['dash', 'Background app'], ['claude', 'Claude'],
+    [I.chip, 'Graphics'], [SHIELD, 'Security', 'ok'], [I.vol, 'Volume mixer'], [I.cloud, 'Cloud backup'],
+    [I.phones, 'Headphones'], [I.bubble, 'Group chat'], [DASH, 'Background app'], [I.music, 'Music'],
   ];
 
   // ---- Widgets (values are demo values) ----
-  const usage = (icon, a, b) => (s) => {
+  const usage = (a, b) => (s) => {
     const rows = [['5-hour', a], ['Weekly', b]];
     if (s.compact) {
       const [n, v] = rows[s.row || 0];
-      return `<img class="w-ico" src="${IMG}${icon}" alt=""><span class="w-c"><span class="muted">${n}</span><b>${v}%</b></span>`;
+      return `<span class="w-glyph">${I.gauge}</span><span class="w-c"><span class="muted">${n}</span><b>${v}%</b></span>`;
     }
-    return `<img class="w-ico" src="${IMG}${icon}" alt=""><span class="w-rows">${rows.map(([n, v]) =>
+    return `<span class="w-glyph">${I.gauge}</span><span class="w-rows">${rows.map(([n, v]) =>
       `<span class="w-row"><span class="muted">${n}</span><i class="bar" style="--v:${v / 100}"></i><b>${v}%</b></span>`).join('')}</span>`;
   };
   const WIDGETS = {
-    claude: { name: 'Claude Usage', html: usage('app-claude.webp', 18, 12), tip: (s) => `Claude Usage · ${s.row ? 'Weekly 12% used' : '5-hour 18% used'} · Scroll to switch` },
-    codex: { name: 'Codex Usage', html: usage('app-chatgpt.webp', 22, 9), tip: (s) => `Codex Usage · ${s.row ? 'Weekly 9% used' : '5-hour 22% used'} · Scroll to switch` },
+    claude: { name: 'Claude Usage', html: usage(18, 12), tip: (s) => `Claude Usage · ${s.row ? 'Weekly 12% used' : '5-hour 18% used'} · Scroll to switch` },
+    codex: { name: 'Codex Usage', html: usage(22, 9), tip: (s) => `Codex Usage · ${s.row ? 'Weekly 9% used' : '5-hour 22% used'} · Scroll to switch` },
     weather: {
       name: 'Weather',
       html: (s) => {
@@ -108,7 +114,7 @@ window.NAD = (() => {
       this.desk = document.createElement('div');
       this.desk.className = 'desk';
       this.desk.dataset.glass = this.state.glass;
-      if (d.icons) this.desk.dataset.icons = d.icons;
+      this.desk.dataset.icons = d.icons || 'raised';
       this.dock = document.createElement('div');
       this.dock.className = 'dock';
       this.layer = document.createElement('div');
@@ -164,7 +170,7 @@ window.NAD = (() => {
       if (kind === 'apps') {
         isl.classList.add('apps');
         isl.innerHTML = APPS.map((a, i) =>
-          `<span class="app" data-i="${i}" aria-hidden="true">${this.el.dataset.icons ? drawn(a) : `<img src="${IMG}app-${a}.webp" alt="" draggable="false">`}</span>`).join('')
+          `<span class="app" data-i="${i}" aria-hidden="true">${drawn(a)}</span>`).join('')
           + '<i class="mark" aria-hidden="true"></i>';
         this.apps = [...isl.querySelectorAll('.app')];
         this.cur = this.apps.map(() => 1);
@@ -510,8 +516,8 @@ window.NAD = (() => {
       const p = document.createElement('div');
       p.className = 'hidden-icons';
       p.dataset.kind = 'hidden';
-      p.innerHTML = `<div class="h-grid">${HIDDEN.map(([f, n]) =>
-        `<button class="h-ico${['amd', 'shield', 'amd2'].includes(f) ? '' : ' mono'}${f === 'shield' ? ' ok' : ''}" data-name="${n}" aria-label="${n}">${f === 'volume' ? I.vol : f === 'dash' ? DASH : `<img src="${IMG}h-${f}.webp" alt="">`}</button>`).join('')}</div><div class="h-label">Hidden icons</div>`;
+      p.innerHTML = `<div class="h-grid">${HIDDEN.map(([icon, n, ok = '']) =>
+        `<button class="h-ico ${ok}" data-name="${n}" aria-label="${n}">${icon}</button>`).join('')}</div><div class="h-label">Hidden icons</div>`;
       const label = p.querySelector('.h-label');
       p.addEventListener('pointerover', (e) => { const b = e.target.closest('.h-ico'); label.textContent = b ? b.dataset.name : 'Hidden icons'; });
       p.addEventListener('focusin', (e) => { const b = e.target.closest('.h-ico'); if (b) label.textContent = b.dataset.name; });
