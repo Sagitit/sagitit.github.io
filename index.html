@@ -3,54 +3,80 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Projects by Sagitit. Explore Not Another Dock for Windows 11 and the Afterimage 4K wallpaper collection.">
-  <meta name="theme-color" content="#0a0b10">
-  <title>Sagitit Projects</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#d4e6ff">
+  <meta name="description" content="Explore Sagitit’s desktop projects. Try Not Another Dock for Windows 11 and browse Afterimage’s 4K wallpapers.">
+  <title>Sagitit — Projects</title>
+  <link rel="canonical" href="https://sagitit.github.io/">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=studio1">
+  <script defer src="assets/anime.umd.min.js"></script>
+  <script defer src="showcase.js?v=studio1"></script>
 </head>
 <body>
-  <header class="masthead wrap">
-    <a class="wordmark" href="./"><span class="studio-mark" aria-hidden="true"></span>Sagitit</a>
-    <nav class="site-nav" aria-label="Projects">
-      <a href="./" aria-current="page">Projects</a>
-      <a href="projects/not-another-dock/">Not Another Dock</a>
-      <a href="/afterimage-wallpapers/">Afterimage</a>
-    </nav>
-  </header>
-
-  <main class="wrap project-home">
-    <h1>Projects</h1>
-    <ul class="project-list" aria-label="Published projects">
-      <li>
-        <a class="project project-dock" href="projects/not-another-dock/">
-          <div class="project-art dock-art" aria-hidden="true">
-            <img class="dock-cover-icon" src="projects/not-another-dock/icon.png" alt="" width="256" height="256">
-            <img class="dock-cover-dock" src="projects/not-another-dock/dock-detail.png?v=151" alt="" width="876" height="100">
+  <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+  </svg>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="shell">
+    <header>
+      <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="40" height="40">Sagitit</a>
+      <nav aria-label="Project showcase">
+        <a href="#dock" aria-current="true">Not Another Dock</a>
+        <a href="#afterimage">Afterimage</a>
+      </nav>
+      <a class="github" href="https://github.com/Sagitit">GitHub <svg><use href="#up"/></svg></a>
+    </header>
+    <main aria-label="Featured projects">
+      <section id="dock" aria-labelledby="dock-title">
+        <div class="copy">
+          <div class="kind"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>Windows 11 app</div>
+          <h1 id="dock-title">Not Another <br>Dock<span>.</span></h1>
+          <p>Keep apps, live widgets and quick settings within reach on a glass dock that fits your desktop.</p>
+          <a class="cta" href="projects/not-another-dock/">Explore the dock <svg><use href="#up"/></svg></a>
+        </div>
+        <div class="scene" aria-label="Interactive desktop preview">
+          <div class="float">
+            <div class="monitor">
+              <div class="display">
+                <img src="assets/cobalt-wide.webp" fetchpriority="high" width="2240" height="1260" alt="A blue glass ribbon on the desktop">
+                <div class="clock"><div id="day"></div><time></time></div>
+                <div class="peek" hidden><div class="mini"></div><div class="choices" hidden></div><b></b><button aria-label="Close app preview">×</button></div>
+              </div>
+              <div class="dock" role="group" aria-label="Try the dock"></div>
+            </div>
           </div>
-          <div class="project-copy">
-            <p class="project-kind">Windows 11 app</p>
-            <h2>Not Another Dock</h2>
-            <p>A glass dock for the left, right or bottom of your desktop, with search, live widgets and Quick Settings.</p>
-            <span class="project-action">Explore Not Another Dock</span>
-          </div>
-        </a>
-      </li>
-      <li>
-        <a class="project project-afterimage" href="/afterimage-wallpapers/">
-          <img class="project-art" src="afterimage.jpg" alt="A soft wave of magenta, pearl, and turquoise on black" width="1440" height="810">
-          <div class="project-copy">
-            <p class="project-kind">4K wallpaper gallery</p>
-            <h2>Afterimage</h2>
-            <p>Pure-black OLED gradients and soft-focus botanical macros, available as full-size PNGs.</p>
-            <span class="project-action">Open gallery</span>
-          </div>
-        </a>
-      </li>
-    </ul>
-  </main>
-  <footer class="site-footer wrap">
-    <span>Sagitit</span>
-    <a href="https://github.com/Sagitit">GitHub profile</a>
-  </footer>
+        </div>
+      </section>
+      <section id="afterimage" aria-labelledby="gallery-title">
+        <div class="copy">
+          <div class="kind"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 2h18v16H1zm2 2v11l5-6 3 4 2-2 4 4V4zm9 3a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0"/></svg>4K wallpapers</div>
+          <h1 id="gallery-title">Afterimage<span>.</span></h1>
+          <p>Browse original 4K wallpapers for your desktop or crop one to fit your phone.</p>
+          <a class="cta" href="/afterimage-wallpapers/">Browse wallpapers <svg><use href="#up"/></svg></a>
+        </div>
+        <div class="scene">
+          <button class="prints" aria-label="Show next wallpaper">
+            <img src="assets/orchid-fold-wide.webp" alt="Orchid Fold">
+            <img src="assets/rings-of-rhea.webp" alt="Rings of Rhea">
+            <img src="assets/lemon-quarter.webp" alt="Lemon Quarter">
+            <img src="assets/rouge.webp" alt="Rouge">
+          </button>
+          <div class="caption"><svg viewBox="0 0 24 24"><path d="M3 7h13l-3-3m3 3-3 3M21 17H8l3-3m-3 3 3 3"/></svg><span>Orchid Fold</span></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="pager">
+        <button aria-label="Previous project"><svg><use href="#arrow"/></svg></button>
+        <button aria-label="Next project"><svg><use href="#arrow"/></svg></button>
+        <div class="count" aria-hidden="true"><strong>01</strong><i></i>02</div>
+        <span class="sr" role="status"></span>
+      </div>
+      <button class="motion" aria-pressed="true"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Motion <span>on</span></button>
+    </footer>
+  </div>
+  <noscript><style>.pager,.motion,.clock,.dock,.caption{display:none}main{display:block}main section{min-height:70vh}.shell{height:auto}</style></noscript>
 </body>
 </html>
