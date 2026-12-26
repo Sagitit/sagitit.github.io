@@ -15,7 +15,11 @@
 
   // ---------- small made-up windows, painted once and used by the genie and the previews ----------
   const wallpaper = new Image();
-  wallpaper.src = 'img/wallpaper.webp';
+  function syncLandscape(){
+    wallpaper.src = 'img/lake' + document.documentElement.dataset.sky + '.jpg';
+  }
+  syncLandscape();
+  new MutationObserver(syncLandscape).observe(document.documentElement,{attributes:true,attributeFilter:['data-sky']});
 
   const round = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
   const text = (c, s, x, y, size, color, weight = 400, align = 'left') => {
@@ -225,7 +229,7 @@
     new ResizeObserver(layout).observe(s.el);
     layout();
     const repaint = () => { wins.forEach((w) => (w.img = paint(w.kind))); draw(); };
-    if (!wallpaper.complete) wallpaper.addEventListener('load', repaint); else repaint();
+    wallpaper.addEventListener('load', repaint); if(wallpaper.complete) repaint();
 
     // Win+D: everything goes, everything comes back
     const all = document.getElementById('genie-all');
@@ -517,7 +521,7 @@
     });
     document.addEventListener('pointerdown', (e) => { if (at >= 0 && !s.el.contains(e.target)) close(); });
     s.el.addEventListener('keydown', (e) => { if (e.key === 'Escape' && at >= 0) { const i = at; close(); s.apps[i].focus({ preventScroll: true }); } });
-    if (!wallpaper.complete) wallpaper.addEventListener('load', () => { for (const k in pics) delete pics[k]; });
+    wallpaper.addEventListener('load', () => { for (const k in pics) delete pics[k]; });
   };
 
   // ---------- icon styles ----------

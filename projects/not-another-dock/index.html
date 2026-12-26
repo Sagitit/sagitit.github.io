@@ -1,65 +1,69 @@
 <!doctype html>
-<html lang="en" data-type="software">
+<html lang="en" data-type="software" data-sky="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Not Another Dock: a fun, glassy dock for Windows 11</title>
 <meta name="description" content="A free, glassy dock for Windows 11. Windows pour into their icons, search forgives typos, and your apps, widgets and tray sit on any edge. Try it live.">
 <meta name="page-type" content="software">
-<meta name="theme-color" content="#fbf7f1">
+<meta name="theme-color" content="#17182e">
 <meta property="og:title" content="Not Another Dock">
 <meta property="og:description" content="Your taskbar, but make it fun. A glassy dock for Windows 11.">
-<meta property="og:image" content="icon.png">
+<meta property="og:image" content="https://sagitit.github.io/projects/not-another-dock/icon.png">
 <link rel="canonical" href="https://sagitit.github.io/projects/not-another-dock/">
 <link rel="icon" href="icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/wallpaper.webp">
-<link rel="stylesheet" href="dock.css?v=151">
-<link rel="stylesheet" href="site.css?v=151">
+<link rel="stylesheet" href="dock.css?v=lookout1">
+<link rel="stylesheet" href="site.css?v=lookout1">
+<link rel="stylesheet" href="look.css?v=lookout1">
+<link rel="stylesheet" href="studio.css?v=lookout1">
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="blobs" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
-
-<header class="nav">
-  <a class="brand" href="./"><img src="icon.png" alt="" width="36" height="36">Not Another Dock</a>
-  <nav aria-label="Page">
-    <a href="#new">New in 1.5.0</a>
-    <a href="#search">Search</a>
-    <a href="#icons">Icons</a>
-    <a href="#widgets">Widgets</a>
-    <a href="#glass">Glass</a>
-    <a href="https://github.com/Sagitit/notanotherdock">GitHub</a>
-  </nav>
-  <a class="btn btn-ink btn-sm" href="https://github.com/Sagitit/notanotherdock/releases/latest">Get it free</a>
+<body id="top"><a class="skip" href="#main">Skip to content</a>
+<header class="summit">
+  <a class="logotype" href="#top"><img src="icon.png" width="37" height="37" alt="">Not Another Dock</a>
+  <nav aria-label="Main"><a href="#new">Features</a><a href="#icons">Appearance</a><a href="#settings">Playground</a><a href="https://github.com/Sagitit/notanotherdock">GitHub <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav>
+  <a class="top-get" href="https://github.com/Sagitit/notanotherdock/releases/latest">Get it free <svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
 </header>
-
 <main id="main">
-
-  <section class="hero" aria-labelledby="hero-title">
-    <h1 id="hero-title" class="rise">Your taskbar,<br><span class="serif">but make it</span> <span class="fun">fun.</span></h1>
-    <p class="lead rise">A free, open-source dock for Windows 11. Keep your apps, widgets and search within reach on the left, right or bottom of your screen.</p>
-    <div class="actions rise">
-      <a class="btn btn-ink" href="https://github.com/Sagitit/notanotherdock/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download for Windows 11</a>
-      <a class="btn btn-line" href="#trailer">▶ Watch the trailer</a>
-      <a class="btn btn-line" href="https://github.com/Sagitit/notanotherdock">Peek at the code</a>
+  <section class="vista" aria-labelledby="title">
+    <div class="land" aria-hidden="true">
+      <div class="skybox"><div class="sky day"></div><div class="sky dusk"></div><div class="sky night"></div></div>
+      <canvas class="stars"></canvas>
+      <div class="orb"></div>
+      <svg class="vapor" viewBox="0 0 1600 800" preserveAspectRatio="none"><g fill="currentColor">
+        <path d="M-100 180q90-15 156-1 92-3 140 8l182 5-426 1zM18 170q60-13 115 1l-115 1zM-80 246q96-17 164-2l62 4 156 2h-385zM1180 272l188-6q64-17 94-11 123-21 257 3v14zM1306 238q104-11 139-5l162 6zM1400 320q22-14 160-11l157 9zM-80 353q132-31 201-16 78-13 115 3l176 11zM450 379l108-5q40-13 119 1l95 4z"/>
+      </g></svg>
+      <div class="flock"></div>
+      <div class="range peaks" data-depth="0.27"><img alt="" class="day" src="img/peaks0.webp"><img alt="" class="dusk" src="img/peaks1.webp"><img alt="" class="night" src="img/peaks2.webp"></div>
+      <div class="range hills" data-depth="0.16"><img alt="" class="day" src="img/hills0.webp"><img alt="" class="dusk" src="img/hills1.webp"><img alt="" class="night" src="img/hills2.webp"></div>
+      <div class="range forest" data-depth="0.05"><img alt="" class="day" src="img/forest0.webp"><img alt="" class="dusk" src="img/forest1.webp"><img alt="" class="night" src="img/forest2.webp"></div>
+      <div class="mist"></div>
     </div>
-    <div class="hero-stage">
-      <div class="window hero-window">
-        <div class="screen" id="s-hero" data-w="1080" data-h="230" data-w-sm="560" data-h-sm="250" data-apps-sm="5" data-hide-sm="claude tray" data-mods="claude apps weather tray" data-can="magnify"></div>
+    <div class="mast">
+      <div class="eyeline"><svg viewBox="0 0 20 20"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg> Free for Windows 11</div>
+      <h1 id="title"><span>Not</span> <span>Another</span> <em>Dock</em></h1>
+      <p>Launch apps, find files and check your widgets<br> from one glass dock on your desktop.</p>
+      <div class="get-row">
+        <a class="action" href="https://github.com/Sagitit/notanotherdock/releases/latest"><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>Download for Windows</a>
+        <button class="watch"><svg viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z"/></svg>Watch trailer</button>
       </div>
-      <span class="sticker st-purple" style="--r:-7deg; left:31%; top:-26px" data-done="see?">this dock is live. go on, touch it</span>
-      <span class="sticker st-blue" style="--r:5deg; right:12%; bottom:-24px">London weather, right there</span>
-      <svg class="doodle" style="left:24%; top:-78px; width:96px" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 12 C 40 0, 82 20, 90 72"/><path d="M78 62 L 90 74 L 101 60"/></svg>
+    </div>
+    <div class="runway">
+      <div class="screen" id="s-hero" data-w="940" data-h="420" data-w-sm="470" data-h-sm="480" data-apps-sm="6" data-hide-sm="tray" data-mods="apps weather tray" data-can="magnify quick tray" data-glass="clear"></div>
+    </div>
+    <div class="base">
+      <a class="descend" href="#new"><svg viewBox="0 0 24 24"><path d="M12 2v19m-7-7 7 7 7-7"/></svg><span>Scroll to explore</span></a>
+      <div class="scenes" role="group" aria-label="Landscape lighting">
+        <button data-mode="0" aria-label="Daylight" title="Daylight" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5M20 20l-1.5-1.5M4 20l1.5-1.5M20 4l-1.5 1.5"/></svg></button>
+        <button data-mode="1" aria-label="Sunset" title="Sunset" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 16h20M5 20h14M7 16a5 5 0 0 1 10 0M12 3v4M3 7l2 2M21 7l-2 2"/></svg></button>
+        <button data-mode="2" aria-label="Night" title="Night" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20.8 14.3A9 9 0 0 1 9.7 3.2a9 9 0 1 0 11.1 11.1Z"/></svg></button>
+      </div>
+      <button class="pause" aria-pressed="false"><span>Pause motion</span><svg viewBox="0 0 24 24"><path d="M8 6v12m8-12v12"/></svg></button>
     </div>
   </section>
-
+  <dialog id="movie" aria-label="Silent trailer"><button aria-label="Close trailer">×</button><div></div></dialog>
   <section class="wide" id="new" aria-labelledby="genie-title">
     <div class="copy center">
-      <a class="sticker st-yellow" style="--r:-2deg" href="https://github.com/Sagitit/notanotherdock/releases/tag/v1.5.0">New in 1.5.0</a>
-      <h2 id="genie-title">Down <span class="serif">it goes.</span></h2>
+      <h2 id="genie-title">Into the <span class="serif">dock.</span></h2>
       <p>Minimize a window and it stretches down to its icon and pours in. Click the icon and it comes back out the same way.</p>
     </div>
     <div class="tile t-peach" style="--r:-.6deg">
@@ -101,7 +105,7 @@
       <p>The dock reads each icon and restyles it, so every app you pin fits in. In Settings, the previews show one of your own apps.</p>
     </div>
     <div class="tile t-mint" style="--r:1deg">
-      <div class="window"><div class="screen" id="s-icons" data-w="560" data-h="230" data-icons="raised" data-w-sm="420" data-h-sm="200" data-apps-sm="6" data-mods="apps" data-can="magnify"></div></div>
+      <div class="window"><div class="screen" id="s-icons" data-w="560" data-h="290" data-icons="raised" data-w-sm="420" data-h-sm="200" data-apps-sm="6" data-mods="apps" data-can="magnify"></div></div>
       <div class="style-picks" role="radiogroup" aria-label="Icon style">
         <label><input type="radio" name="icon-style" value="filled"><span>Filled</span></label>
         <label><input type="radio" name="icon-style" value="clear"><span>Clear</span></label>
@@ -206,14 +210,14 @@
       <p>Drag the Claude widget over to the other side of your apps. Pull its right edge in to shrink it, then scroll over it (or tap it) to switch between 5-hour and weekly.</p>
     </div>
     <div class="tile t-peach" style="--r:-1.5deg">
-      <div class="window"><div class="screen" id="s-move" data-w="700" data-h="250" data-align="left" data-w-sm="520" data-h-sm="240" data-apps="6" data-apps-sm="4" data-mods="claude apps" data-can="magnify drag"></div></div>
+      <div class="window"><div class="screen" id="s-move" data-w="700" data-h="335" data-align="left" data-w-sm="520" data-h-sm="240" data-apps="6" data-apps-sm="4" data-mods="claude apps" data-can="magnify drag"></div></div>
       <span class="sticker st-white" style="--r:-5deg; left:8%; top:-18px" data-done="wheee">drag me →</span>
     </div>
   </section>
 
   <section class="glass-band" id="glass" aria-labelledby="glass-title">
     <div class="band">
-      <h2 id="glass-title">Pick your glass.</h2>
+      <h2 id="glass-title">Pick your <span class="serif">glass.</span></h2>
       <p>Tap one. The dock changes the moment you choose, same as in the app.</p>
       <div class="glass-chips" role="group" aria-label="Dock glass">
         <button class="sticker gchip" style="--r:-4deg; background:#cdb6ff" data-glass="acrylic" aria-pressed="true">Acrylic</button>
@@ -222,7 +226,7 @@
         <button class="sticker gchip" style="--r:4deg; background:#fff" data-glass="light" aria-pressed="false">Light glass</button>
         <button class="sticker gchip gchip-clear" style="--r:-3deg" data-glass="clear" aria-pressed="false">Clear glass</button>
       </div>
-      <div class="window glass-window"><div class="screen" id="s-glass" data-w="1180" data-h="230" data-w-sm="560" data-h-sm="250" data-apps-sm="5" data-hide-sm="claude tray" data-mods="claude apps weather tray" data-can="magnify"></div></div>
+      <div class="window glass-window"><div class="screen" id="s-glass" data-w="1180" data-h="420" data-w-sm="560" data-h-sm="250" data-apps-sm="5" data-hide-sm="claude tray" data-mods="claude apps weather tray" data-can="magnify"></div></div>
     </div>
   </section>
 
@@ -250,26 +254,15 @@
 
   <section class="settings" id="settings" aria-labelledby="settings-title">
     <div class="copy center">
-      <h2 id="settings-title">Settings for <span class="serif">everything.</span></h2>
-      <p>Try the controls below and watch the dock change. In the app, press <b>Ctrl+F</b> to find a setting or <b>Ctrl+Page Up/Down</b> to switch pages.</p>
-    </div>
-    <div class="tile t-yellow settings-tile" style="--r:-.8deg">
-      <div class="win11" role="group" aria-label="Not Another Dock Settings, demo">
-        <div class="sw-bar"><img src="icon.png" alt="" width="16" height="16">Not Another Dock Settings<span class="sw-ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
-        <div class="sw-body">
-          <aside class="sw-nav">
-            <label class="sw-search"><input type="search" placeholder="Find a setting" aria-label="Find a setting"></label>
-            <span class="sw-nav-item on"><i style="background:#e0457b"></i>Appearance</span>
-            <span class="sw-nav-item"><i style="background:#3f8cff"></i>Behaviour</span>
-            <span class="sw-nav-item"><i style="background:#a35dff"></i>Animations</span>
-            <span class="sw-nav-item"><i style="background:#2fb3a6"></i>Clock &amp; tray</span>
-            <span class="sw-nav-item"><i style="background:#f0a020"></i>Quick Settings</span>
-            <span class="sw-nav-item"><i style="background:#3db35a"></i>Widgets</span>
-            <span class="sw-nav-item"><i style="background:#80878f"></i>About</span>
-          </aside>
-          <div class="sw-page">
-            <h3>Appearance</h3>
-            <div class="sw-row" data-keys="icon size big small">
+      <h2 id="settings-title">Make it <span class="serif">yours.</span></h2>
+<p>Change the light, style your icons and see the dock respond.</p></div>
+<div class="tile settings-tile">
+<div class="win11" role="group" aria-label="Dock playground">
+<div class="sw-head"><h3>Dock controls</h3><button class="restore" type="button"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>Reset</button></div>
+<label class="sw-search"><input type="search" placeholder="Find a setting" aria-label="Find a setting"></label>
+<div class="sw-body"><div class="sw-page">
+<div class="sw-row" data-keys="icons theme style"><span><b>Icon style</b></span><select aria-label="Icon style" id="studio-style"></select></div>
+<div class="sw-row" data-keys="icon size big small">
               <span><b>Icon size</b><small>How big the app icons are</small></span>
               <span class="sw-val"><input type="range" min="32" max="96" value="43" data-set="iconSize" aria-label="Icon size"><output>43 px</output></span>
             </div>
@@ -293,7 +286,7 @@
           </div>
         </div>
       </div>
-      <div class="window"><div class="screen" id="s-settings" data-w="1180" data-h="200" data-w-sm="560" data-h-sm="210" data-apps-sm="4" data-hide-sm="claude weather" data-mods="claude apps weather tray" data-can="magnify"></div></div>
+      <div class="window"><div class="screen" id="s-settings" data-w="900" data-h="555" data-w-sm="510" data-h-sm="385" data-apps="6" data-apps-sm="4" data-hide-sm="weather" data-mods="apps weather tray" data-can="magnify"></div></div>
     </div>
   </section>
 
@@ -308,7 +301,7 @@
       <img src="icon.png" alt="" width="112" height="112">
       <h2 id="close-title">Go on, <span class="serif">try it.</span></h2>
       <a class="btn btn-ink" href="https://github.com/Sagitit/notanotherdock/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download for Windows 11</a>
-      <p>Version 1.5.0 for Windows 11. Standalone updates use Minisign. The installer has no Windows Authenticode certificate, so SmartScreen may show an unknown publisher warning.</p>
+      <p>Standalone updates use Minisign. The installer has no Windows Authenticode certificate, so SmartScreen may show an unknown publisher warning.</p>
       <p>Interactive demos use sample data. <a href="https://github.com/Sagitit/notanotherdock/blob/main/GUIDE.md">Read the user guide</a>.</p>
     </div>
   </section>
@@ -316,11 +309,13 @@
 
 <footer class="foot">
   <span>Not Another Dock is free and open source under Apache 2.0.</span>
-  <nav aria-label="Footer"><a href="https://github.com/Sagitit/notanotherdock">GitHub</a><a href="https://github.com/Sagitit/notanotherdock/releases">Release notes</a><a href="../../">More projects</a></nav>
+  <nav aria-label="Footer"><a href="https://github.com/Sagitit/notanotherdock">GitHub</a><a href="https://github.com/Sagitit/notanotherdock/releases">Release notes</a><a href="https://sagitit.github.io/">More projects</a></nav>
 </footer>
 
-<script src="dock.js?v=151" defer></script>
-<script src="demos.js?v=151" defer></script>
-<script src="site.js?v=151" defer></script>
+<script src="dock.js?v=lookout1" defer></script>
+<script src="demos.js?v=lookout1" defer></script>
+<script src="site.js?v=lookout1" defer></script>
+<script src="look.js?v=lookout1" defer></script>
+<script src="studio.js?v=lookout1" defer></script>
 </body>
 </html>

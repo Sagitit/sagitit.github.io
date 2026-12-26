@@ -209,7 +209,9 @@ window.NAD = (() => {
         const s = this.cur[i];
         a.style.width = B * s + 'px';
         a.style.height = B + 'px';
-        a.firstChild.style.width = a.firstChild.style.height = a.firstChild.style.fontSize = B * s + 'px';
+        const icon=a.firstChild;
+        icon.style.width=icon.style.height=icon.style.fontSize=B+'px';
+        icon.style.transform='translateX(-50%) scale('+s+')';
       });
       const isl = this.apps[0].parentElement;
       isl.style.setProperty('--b', B + 'px');
@@ -217,7 +219,8 @@ window.NAD = (() => {
       const shown = this.apps.filter((a) => !a.hidden);
       const run = shown[Math.min(5, shown.length - 1)];
       mark.dataset.mark = this.state.mark;
-      mark.style.left = run.offsetLeft + run.offsetWidth / 2 + 'px';
+      const ix=this.apps.indexOf(run);
+      mark.style.left=(11+this.cur.slice(0,ix).reduce((v,k)=>v+B*k+11,0)+B*this.cur[ix]/2)+'px';
     }
 
     clock() {
@@ -250,12 +253,18 @@ window.NAD = (() => {
       if (this.can.has('magnify') && appsIsl) {
         this.desk.addEventListener('pointermove', (e) => {
           const [x, y] = this.local(e.clientX, e.clientY);
-          const b = this.box(appsIsl);
-          const near = x > b.l - 30 && x < b.l + b.w + 30 && y > b.t - 50 && y < b.t + b.h + 10;
-          this.apps.forEach((a, i) => {
-            const ab = this.box(a);
-            const d = Math.abs(x - (ab.l + ab.w / 2));
-            this.tgt[i] = near ? 1 + this.state.magnify * Math.max(0, 1 - d / 150) : 1;
+          if(e.pointerType==='touch')return;
+          const b=this.box(appsIsl), k=this.dockScale(), base=this.state.iconSize;
+          // Measure against the resting slots, never the animated icon centers.
+          const count=this.apps.filter(a=>!a.hidden).length;
+          const pitch=(base+11)*k, rest=count*pitch+11*k;
+          const anchor=this.align==='center' ? .5 : this.align==='right'?1:0;
+          const left=b.l+(b.w-rest)*anchor;
+          const near=x>left-36 && x<left+rest+36 && y>b.t-50 && y<b.t+b.h+10;
+          this.apps.forEach((a,i)=>{
+            const distance=Math.abs(x-(left+11*k+base*k/2+i*pitch));
+            const t=Math.min(1,distance/(2.65*pitch));
+            this.tgt[i]=near&&!a.hidden ? 1+this.state.magnify*(1+Math.cos(Math.PI*t))/2 : 1;
           });
           this.spin();
         });
@@ -301,11 +310,14 @@ window.NAD = (() => {
 
     spin() {
       if (this.raf) return;
-      const step = () => {
+      let previous=performance.now();
+      const step = (now) => {
+        const weight=1-Math.exp(-Math.min(48,Math.max(1,now-previous))/56);
+        previous=now;
         let moving = false;
         for (let i = 0; i < this.cur.length; i++) {
           const d = this.tgt[i] - this.cur[i];
-          if (Math.abs(d) > 0.002 && !reduce.matches) { this.cur[i] += d * 0.24; moving = true; } else this.cur[i] = this.tgt[i];
+          if (Math.abs(d) > 0.002 && !reduce.matches) { this.cur[i] += d * weight; moving = true; } else this.cur[i] = this.tgt[i];
         }
         this.applyIcons();
         this.placePopups();
